@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مراحل تطور التكنولوجيا</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script>
+    /* ضبط لوحة الألوان المسطحة الهادئة باللونين الأزرق والبرتقالي */
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Cairo', 'Inter', 'sans-serif'],
+            display: ['Cairo', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            midnight: '#0F172A',
+            alabaster: '#FAF8F5',
+            royal: '#1E3A8A',
+            amberAccent: '#D97706',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* تنسيقات أساسية لشرائح عرض أفقية واضحة ومرتفعة للأعلى دون تدرجات أو تغبيش */
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Cairo', 'Inter', sans-serif;
+      background-color: #0B1120;
+      color: #0F172A;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+
+    .stage-wrapper {
+      min-height: calc(100vh - 84px);
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 14px;
+      padding-bottom: 76px;
+    }
+
+    .slide-deck {
+      width: 100%;
+      max-width: 1280px;
+      aspect-ratio: 16 / 9;
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      background-color: #FFFFFF;
+      border: 1.5px solid #1E3A8A;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateX(-24px);
+      transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      padding: 28px 44px;
+      overflow-y: auto;
+    }
+
+    .slide.active {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(0);
+      z-index: 2;
+    }
+
+    /* صور الخلفية حادة بالكامل بدون تغبيش مع غطاء شفاف متوازن */
+    .slide-bg-photo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      z-index: 0;
+      filter: none !important;
+      backdrop-filter: none !important;
+      opacity: 0.24;
+      pointer-events: none;
+    }
+
+    .slide-foreground {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      flex: 1;
+      gap: 16px;
+    }
+
+    /* صور البطاقات حادة وواضحة بدون تغبيش */
+    .card-photo {
+      width: 100%;
+      height: 132px;
+      object-fit: cover;
+      border-radius: 12px;
+      filter: none !important;
+      backdrop-filter: none !important;
+      border: 1px solid rgba(30, 58, 138, 0.2);
+    }
+
+    /* خلفية زرقاء فاتحة شفافة لجدول الطلاب */
+    .student-table-box {
+      background-color: rgba(224, 242, 254, 0.72);
+      border: 1.5px solid rgba(30, 58, 138, 0.35);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .student-row-odd {
+      background-color: rgba(224, 242, 254, 0.65);
+    }
+
+    .student-row-even {
+      background-color: rgba(186, 230, 253, 0.62);
+    }
+
+    @media (max-width: 1024px) {
+      .slide-deck {
+        aspect-ratio: auto;
+        min-height: 75vh;
+        height: auto;
+      }
+      .slide {
+        position: relative;
+        display: none;
+        padding: 20px 16px;
+        transform: none;
+      }
+      .slide.active {
+        display: flex;
+        transform: none;
+      }
+    }
+
+    @media print {
+      body {
+        background: #FFFFFF !important;
+        color: #0F172A !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .stage-wrapper {
+        display: block !important;
+        padding: 0 !important;
+        min-height: auto !important;
+      }
+      .slide-deck {
+        max-width: none !important;
+        width: 100% !important;
+        aspect-ratio: auto !important;
+        border-radius: 0 !important;
+        overflow: visible !important;
+      }
+      .slide {
+        position: relative !important;
+        display: flex !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+        transform: none !important;
+        page-break-after: always;
+        break-after: page;
+        min-height: 96vh;
+        padding: 24px 32px !important;
+      }
+      .slide:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+    }
+
+    .slide::-webkit-scrollbar {
+      width: 6px;
+    }
+    .slide::-webkit-scrollbar-thumb {
+      background: rgba(15, 23, 42, 0.25);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="selection:bg-amberAccent selection:text-white">
+
+  <!-- الشريط العلوي للتنقل السريع والطباعة -->
+  <header class="no-print sticky top-0 z-30 bg-slate-900 border-b border-slate-800 px-3 sm:px-6 py-2.5">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2 sm:gap-3">
+        <span class="w-8 h-8 rounded-lg bg-amberAccent text-white flex items-center justify-center font-extrabold text-sm">
+          <i class="fa-solid fa-microchip"></i>
+        </span>
+        <div>
+          <p class="text-white font-bold text-sm sm:text-base leading-tight">مراحل تطور التكنولوجيا</p>
+          <p id="slideCounterText" class="text-slate-300 text-xs">شريحة ١ من ١٣</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <label for="slideJump" class="sr-only">الانتقال إلى شريحة</label>
+        <select
+          id="slideJump"
+          onchange="goToSlide(parseInt(this.value, 10))"
+          class="bg-slate-800 text-slate-100 text-xs sm:text-sm font-semibold rounded-xl px-3 py-2 border border-slate-700 focus:outline-none focus:border-amberAccent cursor-pointer max-w-[190px] sm:max-w-xs"
+        ></select>
+
+        <button
+          type="button"
+          onclick="window.print()"
+          title="طباعة أو حفظ كـ PDF"
+          class="bg-amberAccent hover:bg-amber-700 text-white font-bold text-xs sm:text-sm px-3 sm:px-4 py-2 rounded-xl flex items-center gap-1.5 transition cursor-pointer"
+        >
+          <i class="fa-solid fa-file-pdf"></i>
+          <span>طباعة / PDF</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto mt-2">
+      <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+        <div id="progressBar" class="h-full bg-amberAccent transition-all duration-300 rounded-full" style="width: 7.69%;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- مساحة عرض الشرائح -->
+  <main class="stage-wrapper">
+    <div id="slideDeck" class="slide-deck">
+
+      <!-- الشريحة ١: العنوان الرئيسي -->
+      <section class="slide active bg-midnight text-alabaster" data-title="١. صفحة العنوان">
+        <img
+          class="slide-bg-photo"
+          src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=1920&q=90"
+          alt="خلفية رقمية متطورة لمراحل تطور التكنولوجيا"
+          data-fallback-theme="circuit"
+          data-fallback-label="مراحل تطور التكنولوجيا"
+        />
+        <div class="slide-foreground">
+          <div class="bg-slate-900/85 border border-slate-700 rounded-2xl p-6 sm:p-9 space-y-4 mt-2">
+            <div class="w-20 h-1.5 bg-amberAccent rounded-full"></div>
+            <h1 class="text-4xl sm:text-6xl lg:text-7xl font-black text-white leading-tight">
+              مراحل تطور التكنولوجيا
+            </h1>
+            <p class="text-xl sm:text-2xl lg:text-3xl text-slate-200 font-semibold leading-relaxed">
+              رحلة واضحة ومبسطة للجميع تتابع كيف تطورت الادوات والالات والاتصالات والحوسبة والانترنت وصولا الى الذكاء الاصطناعي.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- الشريحة ٢: إعداد الطلاب -->
+      <section class="slide bg-white" data-title="٢. إعداد الطلاب">
+        <img
+          class="slide-bg-photo"
+          src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1920&q=90"
+          alt="طلاب يعملون معا في اعداد العرض"
+          data-fallback-theme="circuit"
+          data-fallback-label="إعداد الطلاب"
+        />
+        <div class="slide-foreground">
+          <div class="flex items-center justify-between border-b-2 border-slate-200 pb-3 flex-wrap gap-2 bg-white/90 rounded-xl px-3 py-2">
+            <div class="flex items-center gap-3">
+              <span class="w-11 h-11 rounded-xl bg-royal text-white flex items-center justify-center text-xl font-extrabold">
+                <i class="fa-solid fa-users"></i>
+              </span>
+              <h2 class="text-2xl sm:text-4xl font-extrabold text-midnight">إعداد الطلاب</h2>
+            </div>
+            <span class="px-3.5 py-1 rounded-full bg-sky-100 border border-royal/30 text-royal font-bold text-sm sm:text-base">
+              فريق العمل (٥ طلاب)
+            </span>
+          </div>
+
+          <div class="student-table-box">
+            <table class="w-full text-right border-collapse">
+              <thead>
+                <tr class="bg-royal text-white">
+                  <th class="py-3 px-4 sm:px-6 text-base sm:text-xl font-extrabold w-16 text-center">م</th>
+                  <th class="py-3 px-4 sm:px-6 text-base sm:text-xl font-extrabold">اسم الطالب</th>
+                  <th class="py-3 px-4 sm:px-6 text-base sm:text-xl font-extrabold w-44 sm:w-56">الرقم الجامعي</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-sky-200 text-base sm:text-2xl">
+                <tr class="student-row-odd">
+                  <td class="py-2.5 px-4 sm:px-6 font-black text-amberAccent text-center">١</td>
+                  <td class="py-2.5 px-4 sm:px-6 font-extrabold text-midnight">أحمد زهير جاسم سويد</td>
+                  <td class="py-2.5 px-4 sm:px-6 font-bold text-slate-800" dir="ltr" style="text-align:right;">481002482</td>
+                </tr>
+                <tr class="student-row-even">
+                  <td class="py-2.5 px-4 sm:px-6 font-black text-amberAccent text-center">٢</td>
+                  <td class="py-2.5 px-4 sm:px-6 font-extrabold text-midnight">طلال منور مريغ الرويتعي</td>
+                  <td class="py-2.5 px-4 sm:px-6 font-bold text-slate-800" dir="ltr" style="text-align:right;">481002485</td>
+                </tr>
+                <tr class="student-row-odd">
+                  <td class="py-2.5 px-4 sm:px-6 font-black text-amberAccent text-center">٣</td>
+                  <td class="py-2.5 px-4 sm:px-6 font-extrabold text-midnight">عبدالعزيز نايف صالح الحجيلي</td>
+                  <td class="py-2.5 px-4 sm:px-6 font-bold text-slate-800" dir="ltr" style="text-align:right;">481002484</td>
+                </tr>
+                <tr class="student-row-even">
+                  <td class="py-2.5 px-4 sm:px-6 font-black text-amberAccent text-center">٤</td>
+                  <td class="py-2.5 px-4 sm:px-6 font-extrabold text-midnight">محمد حسين محمد العمودي</td>
+                  <td class="py-2.5 px-4 sm:px-6 font-bold text-slate-800" dir="ltr" style="text-align:right;">481002481</td>
+                </tr>
+                <tr class="student-row-odd">
+                  <td class="py-2.5 px-4 sm:px-6 font-black text-amberAccent text-center">٥</td>
+                  <td class="py-2.5 px-4 sm:px-6 font-extrabold text-midnight">عبدالله أحمد عليثه العلوني</td>
+                  <td class="py-2.5 px-4 sm:px-6 font-bold text-slate-800" dir="ltr" style="text-align:right;">471002417</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- الشريحة ٣: مقدمة مراحل تطور التكنولوجيا -->
+      <section class="slide bg-alabaster" data-title="٣. مقدمة: مراحل تطور التكنولوجيا">
+        <img
+          class="slide-bg-photo"
+          src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1920&q=90"
+          alt="مكتبة ومعرفة تأسيسية لمراحل تطور التكنولوجيا"
+          data-fallback-theme="gears"
+          data-fallback-label="مقدمة: مراحل تطور التكنولوجيا"
+        />
+        <div class="slide-foreground">
+          <div class="border-b-2 border-slate-200 pb-2.5 bg-alabaster/90 rounded-xl px-3 py-2">
+            <span class="text-amberAccent font-extrabold text-sm sm:text-base block">مدخل تعريفي</span>
+            <h2 class="text-2xl sm:text-4xl font-black text-midnight">مقدمة: مراحل تطور التكنولوجيا</h2>
+          </div>
+
+          <div class="bg-white/95 rounded-2xl p-5 sm:p-6 border-r-4 border-royal">
+            <p class="text-lg sm:text-2xl font-bold text-midnight leading-relaxed">
+              تطورت التكنولوجيا خطوة بعد خطوة لخدمة الانسان في حياته اليومية؛ فكل مرحلة جديدة بنيت على خبرة المرحلة التي سبقتها لتجعل العمل اسهل والتواصل اسرع والمعرفة اوضح للجميع.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="bg-white/95 rounded-2xl p-4 sm:p-5 border border-slate-200 space-y-2">
+              <img
+                class="card-photo"
+                src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=900&q=85"
+                alt="تسهيل العمل اليومي في الزراعة والصناعة والخدمات"
+                data-fallback-theme="gears"
+                data-fallback-label="تسهيل العمل"
+              />
+              <h3 class="text-lg sm:text-xl font-extrabold text-royal">تسهيل العمل اليومي</h3>
+              <p class="text-base sm:text-lg text-slate-700 leading-snug">توفير الوقت والجهد في الزراعة والصناعة والخدمات.</p>
+            </div>
+
+            <div class="bg-white/95 rounded-2xl p-4 sm:p-5 border border-slate-200 space-y-2">
+              <img
+                class="card-photo"
+                src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=900&q=85"
+                alt="تواصل وتبادل المعرفة"
+                data-fallback-theme="circuit"
+                data-fallback-label="سرعة التواصل"
+              />
+              <h3 class="text-lg sm:text-xl font-extrabold text-amberAccent">سرعة التواصل والتعلم</h3>
+              <p class="text-base sm:text-lg text-slate-700 leading-snug">نقل الرسائل والمعلومات والدروس بسهولة بين الناس.</p>
+            </div>
+
+            <div class="bg-white/95 rounded-2xl p-4 sm:p-5 border border-slate-200 space-y-2">
+              <img
+                class="card-photo"
+                src="https://images.unsplash.com/photo-1531403009284-440f080d1e12?auto=format&fit=crop&w=900&q=85"
+                alt="تخطيط وتطوير متواصل"
+                data-fallback-theme="gears"
+                data-fallback-label="تراكم الخبرات"
+              />
+              <h3 class="text-lg sm:text-xl font-extrabold text-royal">تراكم الخبرات البشرية</h3>
+              <p class="text-base sm:text-lg text-slate-700 leading-snug">كل جيل يضيف فكرة جديدة تفتح ابوابا اوسع للجيل التالي.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- الشريحة ٤: المحطات الكبرى لمراحل تطور التكنولوجيا -->
+      <section class="slide bg-white" data-title="٤. المحطات الكبرى لمراحل تطور التكنولوجيا">
+        <img
+          class="slide-bg-photo"
+          src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=1920&q=90"
+          alt="مسار المراحل التقنية عبر العصور"
+          data-fallback-theme="circuit"
+          data-fallback-label="المحطات الكبرى"
+        />
+        <div class="slide-foreground">
+          <div class="border-b-2 border-slate-200 pb-2.5 bg-white/90 rounded-xl px-3 py-2">
+            <span class="text-royal font-extrabold text-sm sm:text-base block">نظرة عامة على الاقسام الخمسة</span>
+            <h2 class="text-2xl sm:text-4xl font-black text-midnight">المحطات الكبرى لمراحل تطور التكنولوجيا</h2>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
+            <div class="rounded-2xl bg-alabaster/95 border border-slate-300 p-4 space-y-2">
+              <span class="w-10 h-10 rounded-full bg-royal text-white font-black text-lg flex items-center justify-center">١</span>
+              <h3 class="text-lg font-extrabold text-midnight">الادوات والميكانيكا</h3>
+              <p class="text-sm sm:text-base text-slate-700 leading-snug">الادوات البدائية والزراعة والكتابة والمحركات الميكانيكية.</p>
+            </div>
+
+            <div class="rounded-2xl bg-alabaster/95 border border-slate-300 p-4 space-y-2">
+              <span class="w-10 h-10 rounded-full bg-amberAccent text-white font-black text-lg flex items-center justify-center">٢</span>
+              <h3 class="text-lg font-extrabold text-midnight">الكهرباء والاتصالات</h3>
+              <p class="text-sm sm:text-base text-slate-700 leading-snug">توليد الكهرباء وتشغيل المصانع والهاتف والراديو.</p>
+            </div>
+
+            <div class="rounded-2xl bg-alabaster/95 border border-slate-300 p-4 space-y-2">
+              <span class="w-10 h-10 rounded-full bg-royal text-white font-black text-lg flex items-center justify-center">٣</span>
+              <h3 class="text-lg font-extrabold text-midnight">الحوسبة والرقمنة</h3>
+              <p class="text-sm sm:text-base text-slate-700 leading-snug">ظهور الترانزستور والحواسيب وحفظ البيانات رقميا.</p>
+            </div>
+
+            <div class="rounded-2xl bg-alabaster/95 border border-slate-300 p-4 space-y-2">
+              <span class="w-10 h-10 rounded-full bg-amberAccent text-white font-black text-lg flex items-center justify-center">٤</span>
+              <h3 class="text-lg font-extrabold text-midnight">الانترنت والشبكات</h3>
+              <p class="text-sm sm:text-base text-slate-700 leading-snug">ربط الاجهزة عالميا وتسهيل البحث والعمل والتعلم عن بعد.</p>
+            </div>
+
+            <div class="rounded-2xl bg-amber-50/95 border-2 border-amberAccent p-4 space-y-2 sm:col-span-2 lg:col-span-1">
+              <span class="w-10 h-10 rounded-full bg-midnight text-white font-black text-lg flex items-center justify-center">٥</span>
+              <h3 class="text-lg font-extrabold text-midnight">الذكاء والاتمتة</h3>
+              <p class="text-sm sm:text-base text-slate-800 font-semibold leading-snug">الذكاء الاصطناعي والروبوتات والانظمة الذكية الحديثة.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- الشريحة ٥: المرحلة الأولى - الأدوات البدائية والآلات الميكانيكية -->
+      <section class="slide bg-alabaster" data-title="٥. المرحلة الأولى: الأدوات البدائية والميكانيكية">
+        <img
+          class="slide-bg-photo"
+          src="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=1920&q=90"
+          alt="ورشة ميكانيكية ومعدات تقليدية"
+          data-fallback-theme="gears"
+          data-fallback-label="المرحلة الأولى: الأدوات والميكانيكا"
+        />
+        <div class="slide-foreground">
+          <div class="border-b-2 border-slate-200 pb-2.5 bg-alabaster/90 rounded-xl px-3 py-2">
+            <span class="text-amberAccent font-extrabold text-sm sm:text-base block">المرحلة الاولى من مراحل تطور التكنولوجيا</span>
+            <h2 class="text-2xl sm:text-4xl font-black text-midnight">الادوات البدائية والالات الميكانيكية</h2>
+          </div>
+
+         <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+            <div class="bg-white rounded-2xl overflow-hidden border border-slate-200 flex flex-col">
+              <div class="h-32 w-full overflow-hidden bg-slate-100">
+                <img src="https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?auto=format&fit=crop&w=900&q=80" alt="الادوات الاولية والنار" class="w-full h-full object-cover" onerror="this.style.display='none'">
+              </div>
+              <div class="p-4">
+                <h3 class="text-xl font-extrabold text-midnight mb-1.5">الادوات الاولية والنار</h3>
+                <p class="text-base sm:text-lg text-slate-600 leading-relaxed">صنع الانسان ادوات بسيطة من الحجر والخشب واستفاد من النار للطهي والدفء والحماية.</p>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-2xl overflow-hidden border border-slate-200 flex flex-col">
+              <div class="h-32 w-full overflow-hidden bg-slate-100">
+                <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=80" alt="الزراعة والعجلة" class="w-full h-full object-cover" onerror="this.style.display='none'">
+              </div>
+              <div class="p-4">
+                <h3 class="text-xl font-extrabold text-midnight mb-1.5">الزراعة والعجلة</h3>
+                <p class="text-base sm:text-lg text-slate-600 leading-relaxed">تطور الري والزراعة ساعد على الاستقرار وبناء القرى، وسهلت العجلة نقل الاحمال.</p>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-2xl overflow-hidden border border-slate-200 flex flex-col">
+              <div class="h-32 w-full overflow-hidden bg-slate-100">
+                <img src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=900&q=80" alt="الكتابة والمحركات الميكانيكية" class="w-full h-full object-cover" onerror="this.style.display='none'">
+              </div>
+              <div class="p-4">
+                <h3 class="text-xl font-extrabold text-midnight mb-1.5">الكتابة والميكانيكا</h3>
+                <p class="text-base sm:text-lg text-slate-600 leading-relaxed">حفظت الكتابة والمطبعة المعرفة، وزادت الالات الميكانيكية والمحركات سرعة الانتاج.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- الشريحة ٦: المرحلة الثانية - الكهرباء والاتصالات -->
+      <section class="slide bg-white" data-title="٦. المرحلة الثانية: الكهرباء والاتصالات">
+        <img
+          class="slide-bg-photo"
+          src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1920&q=90"
+          alt="توليد الطاقة والاتصالات"
+          data-fallback-theme="gears"
+          data-fallback-label="المرحلة الثانية: الكهرباء والاتصالات"
+        />
+        <div class="slide-foreground">
+          <div class="border-b-2 border-slate-200 pb-2.5 bg-white/90 rounded-xl px-3 py-2">
+            <span class="text-royal font-extrabold text-sm sm:text-base block">المرحلة الثانية من مراحل تطور التكنولوجيا</span>
+            <h2 class="text-2xl sm:text-4xl font-black text-midnight">الكهرباء ووسائل الاتصال الحديثة</h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div class="bg-alabaster/95 rounded-2xl p-5 border border-slate-200 space-y-3">
+              <img
+                class="card-photo"
+                src="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=900&q=85"
+                alt="شبكات الكهرباء ونقل الطاقة"
+                data-fallback-theme="gears"
+                data-fallback-label="الكهرباء والطاقة"
+              />
+              <h3 class="text-xl sm:text-2xl font-extrabold text-royal">الكهرباء وخطوط الانتاج</h3>
+              <p class="text-base sm:text-xl text-slate-700 leading-relaxed">
+                انارت الكهرباء المدن والمنازل وشغلت الالات بدقة، وساعدت خطوط الانتاج المنظمة على تصنيع المنتجات بكميات اكبر وتكلفة اقل.
+              </p>
+            </div>
+
+            <div class="bg-alabaster/95 rounded-2xl p-5 border border-slate-200 space-y-3">
+              <img
+                class="card-photo"
+                src="https://images.unsplash.com/photo-1525547719571-a2d4ac8945e2?auto=format&fit=crop&w=900&q=85"
+                alt="اجهزة الاتصال والاعلام"
+                data-fallback-theme="circuit"
+                data-fallback-label="الهاتف والراديو"
+              />
+              <h3 class="text-xl sm:text-2xl font-extrabold text-amberAccent">الهاتف والراديو والتلفاز</h3>
+              <p class="text-base sm:text-xl text-slate-700 leading-relaxed">
+                مكنت وسائل الاتصال الناس من التحدث عن بعد وسماع الاخبار ومشاهدة البرامج، مما قرب المسافات بين المدن والبلدان.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- الشريحة ٧: المرحلة الثالثة - الحوسبة والأنظمة الرقمية -->
+      <section class="slide bg-alabaster" data-title="٧. المرحلة الثالثة: الحوسبة والأنظمة الرقمية">
+        <img
+          class="slide-bg-photo"
+          src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1920&q=90"
+          alt="البرمجة والحوسبة الرقمية"
+          data-fallback-theme="circuit"
+          data-fallback-label="المرحلة الثالثة: الحوسبة والرقمنة"
+        />
+        <div class="slide-foreground">
+          <div class="border-b-2 border-slate-200 pb-2.5 bg-alabaster/90 rounded-xl px-3 py-2">
+            <span class="text-amberAccent font-extrabold text-sm sm:text-base block">المرحلة الثالثة من مراحل تطور التكنولوجيا</span>
+            <h2 class="text-2xl sm:text-4xl font-black text-midnight">الحوسبة والانظمة الرقمية</h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div class="bg-white/95 rounded-2xl p-5 border border-slate-200 space-y-3">
+              <img
+                class="card-photo"
+                src="https://images.unsplash.com/photo-1591799264318-7e6ef8ddb7ea?auto=format&fit=crop&w=900&q=85"
+                alt="معالج وحواسيب رقمية"
+                data-fallback-theme="circuit"
+                data-fallback-label="الترانزستور والحواسيب"
+              />
+              <h3 class="text-xl sm:text-2xl font-extrabold text-royal">الترانزستور والحواسيب</h3>
+              <p class="text-base sm:text-xl text-slate-700 leading-relaxed">
+                سمحت المكونات الالكترونية الصغيرة ببناء حواسيب اسرع واصغر حجما، قادرة على اجراء الحسابات المعقدة بدقة عالية.
+              </p>
+            </div>
+
+            <div class="bg-white/95 rounded-2xl p-5 border border-slate-200 space-y-3">
+              <img
+                class="card-photo"
+                src="https://images.unsplash.com/photo-1504639725590-34d0984388bd?auto=format&fit=crop&w=900&q=85"
+                alt="البرمجيات وتنظيم البيانات"
+                data-fallback-theme="circuit"
+                data-fallback-label="البيانات والبرمجيات"
+              />
+              <h3 class="text-xl sm:text-2xl font-extrabold text-amberAccent">حفظ البيانات والبرمجيات</h3>
+              <p class="text-base sm:text-xl text-slate-700 leading-relaxed">
+                تحولت الملفات والسجلات الى صيغ رقمية يسهل تخزينها وتنظيمها والبحث فيها وتشغيلها عبر البرامج الحاسوبية.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- الشريحة ٨: المرحلة الرابعة - الإنترنت والشبكات العالمية -->
+      <section class="slide bg-white" data-title="٨. المرحلة الرابعة: الإنترنت والشبكات العالمية">
+        <img
+          class="slide-bg-photo"
+          src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1920&q=90"
+          alt="مراكز البيانات والشبكات العالمية"
+          data-fallback-theme="circuit"
+          data-fallback-label="المرحلة الرابعة: الإنترنت والشبكات"
+        />
+        <div class="slide-foreground">
+          <div class="border-b-2 border-slate-200 pb-2.5 bg-white/90 rounded-xl px-3 py-2">
+            <span class="text-royal font-extrabold text-sm sm:text-base block">المرحلة الرابعة من مراحل تطور التكنولوجيا</span>
+            <h2 class="text-2xl sm:text-4xl font-black text-midnight">الانترنت والشبكات العالمية</h2>
+          </div>
+
+          <p class="text-lg sm:text-2xl text-slate-700 font-semibold leading-relaxed mb-5">
+            ربط الانترنت الاجهزة والافراد حول العالم، وفتح المجال للتعلم عن بعد والتجارة والخدمات الرقمية في اي وقت ومن اي مكان.
+          </p>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="bg-alabaster rounded-2xl overflow-hidden border border-slate-200 flex flex-col">
+              <div class="h-32 w-full overflow-hidden bg-slate-100">
+                <img src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=900&q=80" alt="الشبكات العالمية" class="w-full h-full object-cover" onerror="this.style.display='none'">
+              </div>
+              <div class="p-4">
+                <h3 class="text-xl font-extrabold text-royal mb-1.5">الشبكات العالمية</h3>
+                <p class="text-base sm:text-lg text-slate-700 leading-relaxed">تبادل الرسائل والملفات والمعلومات فوريا بين المستخدمين.</p>
+              </div>
+            </div>
+
+            <div class="bg-alabaster rounded-2xl overflow-hidden border border-slate-200 flex flex-col">
+              <div class="h-32 w-full overflow-hidden bg-slate-100">
+                <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=900&q=80" alt="الهواتف والمنصات الرقمية" class="w-full h-full object-cover" onerror="this.style.display='none'">
+              </div>
+              <div class="p-4">
+                <h3 class="text-xl font-extrabold text-amberAccent mb-1.5">الهواتف والمنصات</h3>
+                <p class="text-base sm:text-lg text-slate-700 leading-relaxed">تسهيل التعليم والعمل والخدمات اليومية عبر التطبيقات.</p>
+              </div>
+            </div>
+
+            <div class="bg-alabaster rounded-2xl overflow-hidden border border-slate-200 flex flex-col">
+              <div class="h-32 w-full overflow-hidden bg-slate-100">
+                <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=900&q=80" alt="الحوسبة السحابية" class="w-full h-full object-cover" onerror="this.style.display='none'">
+              </div>
+              <div class="p-4">
+                <h3 class="text-xl font-extrabold text-royal mb-1.5">الحوسبة السحابية</h3>
+                <p class="text-base sm:text-lg text-slate-700 leading-relaxed">حفظ البيانات وتشغيل الخدمات عن بعد بأمان ومرونة.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- الشريحة ٩: المرحلة الخامسة - الذكاء الاصطناعي والأتمتة الذكية -->
+      <section class="slide bg-alabaster" data-title="٩. المرحلة الخامسة: الذكاء الاصطناعي والأتمتة الذكية">
+        <img
+          class="slide-bg-photo"
+          src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1920&q=90"
+          alt="الذكاء الاصطناعي والانظمة الذكية"
+          data-fallback-theme="circuit"
+          data-fallback-label="المرحلة الخامسة: الذكاء الاصطناعي"
+        />
+        <div class="slide-foreground">
+          <div class="border-b-2 border-slate-200 pb-2.5 bg-alabaster/90 rounded-xl px-3 py-2">
+            <span class="text-amberAccent font-extrabold text-sm sm:text-base block">المرحلة الخامسة من مراحل تطور التكنولوجيا</span>
+            <h2 class="text-2xl sm:text-4xl font-black text-midnight">الذكاء الاصطناعي والاتمتة الذكية</h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div class="bg-white/95 rounded-2xl p-5 border border-slate-200 space-y-3">
+              <img
+                class="card-photo"
+                src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=85"
+                alt="تحليل البيانات والانظمة الذكية"
+                data-fallback-theme="circuit"
+                data-fallback-label="الذكاء الاصطناعي"
+              />
+              <h3 class="text-xl sm:text-2xl font-extrabold text-royal">فهم البيانات ودعم القرار</h3>
+              <p class="text-base sm:text-xl text-slate-700 leading-relaxed">
+                تستطيع انظمة الذكاء الاصطناعي تحليل كميات كبيرة من المعلومات والمساعدة في الترجمة والتنظيم واقتراح الحلول.
+              </p>
+            </div>
+
+            <div class="bg-white/95 rounded-2xl p-5 border border-slate-200 space-y-3">
+              <img
+                class="card-photo"
+                src="https://images.unsplash.com/photo-1535378917042-10a22c95931a?auto=format&fit=crop&w=900&q=85"
+                alt="الروبوتات والانظمة الذكية المتقدمة"
+                data-fallback-theme="gears"
+                data-fallback-label="الروبوتات والاتمتة"
+              />
+              <h3 class="text-xl sm:text-2xl font-extrabold text-amberAccent">الروبوتات والانظمة الذكية</h3>
+              <p class="text-base sm:text-xl text-slate-700 leading-relaxed">
+                تتعاون الروبوتات والانظمة الذكية مع الانسان في المهام الدقيقة والخطرة، مع بقاء التوجيه والقرار النهائي بيد الانسان.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- الشريحة ١٠ (كانت ١١): فوائد التكنولوجيا واستخدامها المسؤول -->
+      <section class="slide bg-white" data-title="١٠. فوائد التكنولوجيا واستخدامها المسؤول">
+        <img
+          class="slide-bg-photo"
+          src="https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=1920&q=90"
+          alt="الامان الرقمي والاستخدام المسؤول"
+          data-fallback-theme="circuit"
+          data-fallback-label="الاستخدام المسؤول"
+        />
+        <div class="slide-foreground">
+          <div class="border-b-2 border-slate-200 pb-2.5 bg-white/90 rounded-xl px-3 py-2">
+            <span class="text-amberAccent font-extrabold text-sm sm:text-base block">توازن وفائدة</span>
+            <h2 class="text-2xl sm:text-4xl font-black text-midnight">كيف نستفيد من التكنولوجيا بامان؟</h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div class="bg-alabaster/95 rounded-2xl p-5 border border-slate-200 space-y-3">
+              <img
+                class="card-photo"
+                src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=900&q=85"
+                alt="التعلم الجماعي والابتكار"
+                data-fallback-theme="circuit"
+                data-fallback-label="التعلم والابتكار"
+              />
+              <h3 class="text-xl sm:text-2xl font-extrabold text-royal">تعزيز التعلم والابداع</h3>
+              <p class="text-base sm:text-xl text-slate-700 leading-relaxed">
+                تساعد الادوات التقنية على اكتساب مهارات جديدة وحل المشكلات وتنظيم المشاريع بوضوح وفعالية.
+              </p>
+            </div>
+
+            <div class="bg-alabaster/95 rounded-2xl p-5 border border-slate-200 space-y-3">
+              <img
+                class="card-photo"
+                src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=900&q=85"
+                alt="حماية البيانات والخصوصية"
+                data-fallback-theme="circuit"
+                data-fallback-label="الامان والخصوصية"
+              />
+              <h3 class="text-xl sm:text-2xl font-extrabold text-amberAccent">حماية الخصوصية والتحقق</h3>
+              <p class="text-base sm:text-xl text-slate-700 leading-relaxed">
+                نحمي بياناتنا بكلمات مرور قوية، ونتحقق من صحة الاخبار والمعلومات، ونوازن بين وقت الشاشة والحياة الواقعية.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- الشريحة ١١ (كانت ١٢): مستقبل التكنولوجيا والاستدامة -->
+      <section class="slide bg-alabaster" data-title="١١. مستقبل التكنولوجيا والاستدامة">
+        <img
+          class="slide-bg-photo"
+          src="https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=1920&q=90"
+          alt="الواح الطاقة الشمسية والمستقبل المستدام"
+          data-fallback-theme="gears"
+          data-fallback-label="المستقبل والاستدامة"
+        />
+        <div class="slide-foreground">
+          <div class="border-b-2 border-slate-200 pb-2.5 bg-alabaster/90 rounded-xl px-3 py-2">
+            <span class="text-royal font-extrabold text-sm sm:text-base block">نظرة الى المستقبل</span>
+            <h2 class="text-2xl sm:text-4xl font-black text-midnight">تقنية تخدم الانسان وتحفظ البيئة</h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div class="bg-white/95 rounded-2xl p-5 border border-slate-200 space-y-3">
+              <img
+                class="card-photo"
+                src="https://images.unsplash.com/photo-1466611653911-95081537e5b7?auto=format&fit=crop&w=1200&q=80](https://images.unsplash.com/photo-1466611653911-95081537e5b7?auto=format&fit=crop&w=1200&q=80"
+                alt="الطاقة النظيفة والبيئة"
+                data-fallback-theme="gears"
+                data-fallback-label="كفاءة الطاقة"
+              />
+              <h3 class="text-xl sm:text-2xl font-extrabold text-royal">كفاءة الطاقة وحماية البيئة</h3>
+              <p class="text-base sm:text-xl text-slate-700 leading-relaxed">
+                تتجه الابتكارات الحديثة نحو تقليل استهلاك الطاقة ودعم مصادر الطاقة النظيفة واعادة تدوير الاجهزة القديمة.
+              </p>
+            </div>
+
+            <div class="bg-white/95 rounded-2xl p-5 border border-slate-200 space-y-3">
+              <img
+                class="card-photo"
+                src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=1920&q=90"
+                alt="تطوير الخدمات لخدمة المجتمع"
+                data-fallback-theme="circuit"
+                data-fallback-label="خدمة المجتمع"
+              />
+              <h3 class="text-xl sm:text-2xl font-extrabold text-amberAccent">توجيه التطور لخدمة المجتمع</h3>
+              <p class="text-base sm:text-xl text-slate-700 leading-relaxed">
+                تزداد قيمة التكنولوجيا عندما نستخدمها في تطوير التعليم والصحة والخدمات مع احترام القيم وحقوق الاخرين.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- الشريحة ١٢ (كانت ١٣): الخاتمة -->
+      <section class="slide bg-white" data-title="١٢. الخاتمة">
+        <img
+          class="slide-bg-photo"
+          src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1920&q=90"
+          alt="خلاصة وخاتمة العرض التقديمي"
+          data-fallback-theme="circuit"
+          data-fallback-label="الخاتمة"
+        />
+        <div class="slide-foreground">
+          <div class="border-b-2 border-slate-200 pb-2.5 bg-white/90 rounded-xl px-3 py-2">
+            <span class="text-amberAccent font-extrabold text-sm sm:text-base block">الخلاصة الختامية</span>
+            <h2 class="text-2xl sm:text-4xl font-black text-midnight">الخاتمة</h2>
+          </div>
+
+          <div class="bg-alabaster/95 rounded-2xl p-6 sm:p-8 border-r-4 border-royal space-y-4">
+            <h3 class="text-xl sm:text-3xl font-black text-royal">
+              رحلة متواصلة يظل فيها الانسان محور التطوير
+            </h3>
+            <p class="text-lg sm:text-2xl text-slate-700 font-semibold leading-relaxed">
+              تظهر مراحل تطور التكنولوجيا ان التقدم الحقيقي لا يقاس بكثرة الاجهزة فقط، بل بقدرتها على خدمة الانسان وتيسير حياته وتوسيع معرفته. ومع انتقالنا من الادوات الميكانيكية والكهرباء الى الحوسبة والانترنت والذكاء الاصطناعي، يبقى الوعي والمسؤولية والاخلاق الاساس الذي يجعل كل مرحلة نافعة ومستدامة.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- الشريحة ١٣ (كانت ١٤): الشكر والختام -->
+      <section class="slide bg-midnight text-alabaster" data-title="١٣. الشكر والختام">
+        <img
+          class="slide-bg-photo"
+          src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1920&q=90"
+          alt="خلفية ختامية لمراحل تطور التكنولوجيا"
+          data-fallback-theme="circuit"
+          data-fallback-label="الشكر والختام"
+        />
+        <div class="slide-foreground items-center text-center">
+          <div class="bg-slate-900/90 border border-amberAccent/70 rounded-2xl px-6 sm:px-10 py-8 sm:py-10 w-full max-w-5xl space-y-6">
+            <span class="inline-block bg-amberAccent/20 border border-amberAccent text-amber-300 font-bold text-sm sm:text-lg px-4 py-1.5 rounded-full">
+              نهاية العرض التقديمي
+            </span>
+            <h2 class="text-3xl sm:text-6xl font-black text-white leading-tight">
+              شكرا لحسن استماعكم 
+            </h2>
+            <div class="w-24 h-1.5 bg-amberAccent rounded-full mx-auto"></div>
+            <p class="text-base sm:text-2xl text-sky-100 font-bold leading-relaxed">
+            </p>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- شريط التنقل السفلي -->
+  <footer class="no-print fixed bottom-0 inset-x-0 z-30 bg-slate-900 border-t border-slate-800 px-3 sm:px-6 py-2.5">
+    <div class="max-w-5xl mx-auto flex items-center justify-between gap-3">
+      <button
+        id="prevBtn"
+        type="button"
+        onclick="prevSlide()"
+        class="bg-slate-800 hover:bg-royal disabled:opacity-40 disabled:cursor-not-allowed text-white font-bold text-sm sm:text-base px-4 sm:px-6 py-2 rounded-xl border border-slate-700 flex items-center gap-2 transition cursor-pointer"
+      >
+        <i class="fa-solid fa-arrow-right"></i>
+        <span>السابق</span>
+      </button>
+
+      <span id="footerCounter" class="text-slate-200 font-bold text-xs sm:text-base">
+        ١ / ١٣
+      </span>
+
+      <button
+        id="nextBtn"
+        type="button"
+        onclick="nextSlide()"
+        class="bg-amberAccent hover:bg-amber-700 disabled:opacity-40 disabled:cursor-not-allowed text-white font-bold text-sm sm:text-base px-4 sm:px-6 py-2 rounded-xl flex items-center gap-2 transition cursor-pointer"
+      >
+        <span>التالي</span>
+        <i class="fa-solid fa-arrow-left"></i>
+      </button>
+    </div>
+  </footer>
+
+  <script>
+    /* توليد صورة بديلة نظيفة عند تعذر تحميل الصورة الخارجية */
+    function createFallbackImage(theme, label) {
+      try {
+        const canvas = document.createElement('canvas');
+        canvas.width = 1200;
+        canvas.height = 675;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return '';
+
+        ctx.fillStyle = '#0F172A';
+        ctx.fillRect(0, 0, 1200, 675);
+
+        ctx.strokeStyle = '#1E3A8A';
+        ctx.lineWidth = 6;
+        ctx.strokeRect(24, 24, 1152, 627);
+
+        if (theme === 'gears') {
+          ctx.fillStyle = '#D97706';
+          ctx.beginPath();
+          ctx.arc(490, 310, 105, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = '#1E3A8A';
+          ctx.beginPath();
+          ctx.arc(695, 310, 75, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          ctx.fillStyle = '#1E293B';
+          ctx.fillRect(350, 225, 500, 160);
+          ctx.fillStyle = '#D97706';
+          ctx.fillRect(430, 270, 340, 70);
+        }
+
+        ctx.fillStyle = '#F8FAFC';
+        ctx.font = 'bold 34px Cairo, Tahoma, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(label || 'مراحل تطور التكنولوجيا', 600, 520);
+
+        return canvas.toDataURL('image/png');
+      } catch (_err) {
+        return '';
+      }
+    }
+
+    let currentSlide = 0;
+    let slides = [];
+
+    function toArabicDigits(num) {
+      const map = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+      return String(num).replace(/\d/g, (d) => map[d]);
+    }
+
+    function updateControls() {
+      const total = slides.length;
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      const jumpSelect = document.getElementById('slideJump');
+      const progressBar = document.getElementById('progressBar');
+      const headerCounter = document.getElementById('slideCounterText');
+      const footerCounter = document.getElementById('footerCounter');
+
+      if (prevBtn) prevBtn.disabled = currentSlide === 0;
+      if (nextBtn) nextBtn.disabled = currentSlide === total - 1;
+      if (jumpSelect) jumpSelect.value = String(currentSlide);
+      if (progressBar) progressBar.style.width = `${((currentSlide + 1) / total) * 100}%`;
+      if (headerCounter) {
+        headerCounter.textContent = `شريحة ${toArabicDigits(currentSlide + 1)} من ${toArabicDigits(total)}`;
+      }
+      if (footerCounter) {
+        footerCounter.textContent = `${toArabicDigits(currentSlide + 1)} / ${toArabicDigits(total)}`;
+      }
+    }
+
+    function goToSlide(index) {
+      if (!slides.length) return;
+      const clamped = Math.max(0, Math.min(index, slides.length - 1));
+      currentSlide = clamped;
+
+      slides.forEach((slide, idx) => {
+        slide.classList.toggle('active', idx === currentSlide);
+      });
+
+      updateControls();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function nextSlide() {
+      goToSlide(currentSlide + 1);
+    }
+
+    function prevSlide() {
+      goToSlide(currentSlide - 1);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      slides = Array.from(document.querySelectorAll('#slideDeck .slide'));
+      const jumpSelect = document.getElementById('slideJump');
+
+      /* ربط معالج الصور البديلة لجميع الصور */
+      document.querySelectorAll('img[data-fallback-theme]').forEach((img) => {
+        img.addEventListener('error', function onImgError() {
+          img.removeEventListener('error', onImgError);
+          const theme = img.getAttribute('data-fallback-theme') || 'circuit';
+          const label = img.getAttribute('data-fallback-label') || img.alt;
+          const fallbackSrc = createFallbackImage(theme, label);
+          if (fallbackSrc) {
+            img.src = fallbackSrc;
+          }
+        });
+      });
+
+      /* تعبئة قائمة الانتقال السريع */
+      if (jumpSelect) {
+        jumpSelect.innerHTML = '';
+        slides.forEach((slide, idx) => {
+          const opt = document.createElement('option');
+          opt.value = String(idx);
+          opt.textContent = slide.getAttribute('data-title') || `شريحة ${toArabicDigits(idx + 1)}`;
+          jumpSelect.appendChild(opt);
+        });
+      }
+
+      /* التنقل عبر لوحة المفاتيح */
+      document.addEventListener('keydown', (e) => {
+        const tag = e.target && e.target.tagName;
+        if (tag === 'SELECT' || tag === 'INPUT' || tag === 'TEXTAREA') return;
+
+        if (e.key === 'ArrowLeft' || e.key === 'PageDown') {
+          e.preventDefault();
+          nextSlide();
+        } else if (e.key === 'ArrowRight' || e.key === 'PageUp') {
+          e.preventDefault();
+          prevSlide();
+        } else if (e.key === 'Home') {
+          e.preventDefault();
+          goToSlide(0);
+        } else if (e.key === 'End') {
+          e.preventDefault();
+          goToSlide(slides.length - 1);
+        }
+      });
+
+      /* التنقل بالسحب باللمس على الهواتف والأجهزة اللوحية */
+      let touchStartX = 0;
+      const deckEl = document.getElementById('slideDeck');
+      if (deckEl) {
+        deckEl.addEventListener('touchstart', (e) => {
+          if (e.changedTouches && e.changedTouches.length > 0) {
+            touchStartX = e.changedTouches[0].screenX;
+          }
+        }, { passive: true });
+
+        deckEl.addEventListener('touchend', (e) => {
+          if (e.changedTouches && e.changedTouches.length > 0) {
+            const deltaX = e.changedTouches[0].screenX - touchStartX;
+            if (Math.abs(deltaX) > 55) {
+              if (deltaX > 0) {
+                nextSlide();
+              } else {
+                prevSlide();
+              }
+            }
+          }
+        }, { passive: true });
+      }
+
+      goToSlide(0);
+    });
+  </script>
+</body>
+</html>
